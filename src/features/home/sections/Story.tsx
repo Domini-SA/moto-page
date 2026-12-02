@@ -1,6 +1,10 @@
 import { animate, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
+import cleanInterior from '@/assets/photos/clean-interior.jpg';
+import detailing from '@/assets/photos/detailing.jpg';
+import keysHandover from '@/assets/photos/keys-handover.jpg';
+import tireTread from '@/assets/photos/tire-tread.jpg';
 import { audience, author, how, inside, problem, sample, type Shot } from '@/shared/content';
 import { ContentRow, MarkerText, MarkerUnderline, Reveal, Section, Sticker } from '@/shared/design-system';
 import { easing, rowVariants, WRITE_STAGGER } from '@/shared/motion/tokens';
@@ -160,6 +164,33 @@ function Worksheet() {
   );
 }
 
+const howPhotos = [
+  {
+    src: detailing,
+    alt: 'Gloved hands wiping down the side of a car with a detailing spray',
+    caption: 'Step 1 · Prepare — a clean car',
+    w: 1024,
+    h: 683,
+    pos: 'object-[30%_center]',
+  },
+  {
+    src: tireTread,
+    alt: 'Close-up of a front tire showing its tread depth',
+    caption: 'Step 3 · Photograph — the details buyers check',
+    w: 1024,
+    h: 575,
+    pos: 'object-center',
+  },
+  {
+    src: keysHandover,
+    alt: 'A hand holding out a car key',
+    caption: 'Step 5 · Close safely — hand over the keys',
+    w: 1024,
+    h: 683,
+    pos: 'object-[60%_center]',
+  },
+];
+
 /**
  * Como funciona: os 5 passos do guia (Prepare → Close safely). No desktop uma linha tracejada se desenha
  * ligando os passos, e cada adesivo é batido quando a linha chega nele.
@@ -213,6 +244,25 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
+        {/* Fotos reais de três passos: preparar, fotografar os detalhes e entregar a chave. */}
+        <ul className="mt-10 grid gap-4 sm:grid-cols-3 md:mt-14 md:gap-6">
+          {howPhotos.map((p, i) => (
+            <Reveal as="li" key={p.src} i={i}>
+              <figure>
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  width={p.w}
+                  height={p.h}
+                  loading="lazy"
+                  decoding="async"
+                  className={`aspect-[4/3] w-full rounded-md border-2 border-ink object-cover ${p.pos}`}
+                />
+                <figcaption className="mt-2 label text-[0.75rem] text-muted">{p.caption}</figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </Section>
   );
@@ -222,6 +272,17 @@ export function HowItWorks() {
 export function Audience() {
   return (
     <Section tone="glass" eyebrow={audience.eyebrow} title={audience.title}>
+      <Reveal i={2} className="mt-8 md:mt-10">
+        <img
+          src={cleanInterior}
+          alt="Clean front seats and dashboard of a used car, ready to be shown to buyers"
+          width={1024}
+          height={759}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/9] w-full rounded-md border-2 border-ink object-cover object-[center_60%] md:aspect-[21/9]"
+        />
+      </Reveal>
       <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 md:gap-8">
         {[audience.yes, audience.no].map((col, i) => (
           <motion.div

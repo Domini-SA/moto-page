@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 
+import homeDriveway from '@/assets/photos/home-driveway.jpg';
 import { cta, hero } from '@/shared/content';
 import { ButtonLink, container, MarkerField, Sticker } from '@/shared/design-system';
 import { easing, popTransition, WRITE_STAGGER } from '@/shared/motion/tokens';
@@ -68,6 +69,16 @@ export function Hero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.42, ease: easing.enter, delay: 0.25 }}
           >
+            <img
+              src={homeDriveway}
+              alt="A family car parked in the driveway of a suburban house on a sunny afternoon"
+              width={1024}
+              height={681}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="mb-6 aspect-[16/10] w-full max-w-[34rem] rounded-md border-2 border-ink object-cover object-[60%_center] md:aspect-[16/9]"
+            />
             <h1 id="hero-title" className="display text-heading-m">
               {hero.title}
             </h1>
